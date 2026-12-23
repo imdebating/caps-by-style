@@ -54,12 +54,12 @@ Settings apply without a window reload. The built-in, User, and Workspace ignore
 | First and last word | Capitalized | Capitalized |
 | Articles | Lowercase | Lowercase |
 | Conjunctions | `and`, `but`, `for`, `nor`, `or`, `so`, `yet` are lowercase, and so is `if` | `and`, `but`, `for`, `nor`, `or`, `so`, `yet` are lowercase; `if` is capitalized |
-| Prepositions | `as`, `at`, `by`, `in`, `of`, `off`, `on`, `out`, `per`, `to`, `up`, `via` are lowercase | Lowercase at any length, from a fixed list |
+| Prepositions | `as`, `at`, `by`, `in`, `of`, `off`, `on`, `out`, `per`, `to`, `up`, `via`, `vs` are lowercase | Lowercase at any length, from a fixed list |
 | Infinitive "to" | Lowercase | Lowercase |
 | Phrasal verbs | Particle capitalized for listed verbs: "How to Set Up a Server", "Set It Up Now" | Same |
 | Pronouns | Capitalized, including "It" | Same |
-| New title segment | After `:`, `.`, `—`, ` - `, and ` – ` | After `:`, `—`, ` - `, and ` – ` |
-| Hyphenated compounds | First part capitalized, later minor words lowercase: "Over-the-Counter", "Built-in Tools" | First and last parts capitalized, inner minor words lowercase: "Over-the-Counter", "Built-In Tools" |
+| New title segment | After `:`, `.`, `?`, `!`, `—`, ` - `, and ` – ` | After `:`, `?`, `!`, `—`, ` - `, and ` – ` |
+| Hyphenated compounds | First and last parts capitalized, inner minor words lowercase: "Over-the-Counter", "Built-In Tools" | Same |
 
 ### Sources
 
@@ -73,24 +73,31 @@ Pages were accessed on 2026-12-22.
 | MLA | Primary | [MLA Style Center, prepositions in titles](https://style.mla.org/two-word-prepositions-in-titles/) |
 | MLA | Primary | [MLA Style Center, capitalization of titles](https://style.mla.org/capitalization-of-titles/) |
 | MLA | Secondary | [Title Case Converter, rules](https://titlecaseconverter.com/rules/) |
+| MLA | Secondary | [Erin Wright, hyphenated words in titles](https://erinwrightwriting.com/capitalize-hyphenated-words-in-titles-and-headings/) |
 
-The MLA Handbook, 9th edition, was not consulted. MLA rules for articles, conjunctions, infinitive "to", phrasal verbs, and compounds rely on the secondary source and are unverified against the Handbook.
+The MLA Handbook, 9th edition, was not consulted, and the MLA Style Center page on prepositions relates to the 8th edition. MLA rules for articles, conjunctions, infinitive "to", phrasal verbs, and compounds rely on the secondary sources and are unverified against the Handbook.
 
 ### Known deviations
+
+Both styles:
+
+- A new segment starts after `?` or `!` followed by a space. The cited sources do not address this. Add a name such as "Yahoo!" to `capsByStyle.ignoreWords` to prevent it.
+- `v.` stays lowercase in case names ("Roe v. Wade"). `V.` and `VS` stay as typed, because they can be an initial or Visual Studio.
 
 The Canadian Style:
 
 - The guide uses title case for centred headings and sentence case for left-aligned headings. This extension treats every heading as title case, because source files do not reliably show alignment.
 - Phrasal verbs come from a [fixed list](https://github.com/imdebating/caps-by-style/blob/main/src/core/rules/phrasal-verbs-en.ts), either adjacent or separated by a pronoun. Other pairs keep a lowercase particle.
 - The minor-word list is fixed. Unlisted short conjunctions and prepositions are capitalized.
-- A compound that ends the title has its last part capitalized ("This Tool Is Built-In"), because the last word of a title is always capitalized. The guide does not address this case.
+- The last part of a compound is always capitalized ("Built-In Tools"). This is an inference. The guide capitalizes prepositions that help form another part of speech, but it also lowercases short prepositions in compounds and gives no example that ends in one.
 
 MLA:
 
 - Words are matched without grammatical analysis. A listed preposition used as an adverb or conjunction is lowercase.
 - Phrasal verbs use the same fixed list as The Canadian Style.
 - Multi-word prepositions are covered only when each word is listed. "According to" is covered, and "other than" is not.
-- The last part of a compound is always capitalized, although secondary sources lowercase prepositions there.
+- The last part of a compound is always capitalized ("Built-In Tools"). This is an inference. "In" is an adverb there, and the secondary sources lowercase only prepositions.
+- "Near" and "past" are capitalized only directly after an article ("The Past Year"). An adjective elsewhere, as in "Lessons from past Projects", is lowercase.
 - Prefix exceptions, such as "Co-operation", are not applied.
 
 ## Privacy

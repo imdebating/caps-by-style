@@ -52,6 +52,16 @@ function isPhrasalParticle(tokens: readonly Token[], index: number, particle: st
   );
 }
 
+/** True for "Past" in "The Past Year", where the word is not a preposition. */
+function isAfterArticle(tokens: readonly Token[], index: number, word: string, rule: StyleRule): boolean {
+  return (
+    rule.notPrepositionAfterArticle.includes(word) &&
+    tokens[index - 1]?.kind === 'space' &&
+    tokens[index - 2]?.kind === 'word' &&
+    rule.articles.includes(tokens[index - 2].text.toLowerCase())
+  );
+}
+
 /** Applies `change` to text while leaving HTML entities untouched. */
 function mapText(word: string, change: (part: string) => string): string {
   return word.split(ENTITY).map((part) => (ENTITY.test(part) ? part : change(part))).join('');
@@ -118,6 +128,7 @@ function transformTitle(
         isFirst ||
         (rule.capitalizeLastWord && index === lastWord) ||
         isMajorPart ||
+        isAfterArticle(tokens, index, lower, rule) ||
         isPhrasalParticle(tokens, index, lower, rule);
 
       if (/^\p{N}/u.test(token.text)) {

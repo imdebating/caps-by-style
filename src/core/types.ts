@@ -13,11 +13,8 @@ export interface ProtectedRange extends TextRange {
   countsAsWord: boolean;
 }
 
-/**
- * "both" capitalizes the first and last element. "majorParts" capitalizes the
- * first element and leaves any later minor word lowercase.
- */
-export type HyphenRule = 'both' | 'majorParts';
+/** "both" capitalizes the first and last element, and leaves inner minor words lowercase. */
+export type HyphenRule = 'both';
 
 export interface RuleSource {
   title: string;
@@ -41,6 +38,8 @@ export interface StyleRule {
   /** Lowercase in running title text, but capitalized inside a hyphenated compound. */
   subordinatingConjunctions: string[];
   prepositions: string[];
+  /** Prepositions capitalized directly after an article, where they are nouns or adjectives ("The Past Year"). */
+  notPrepositionAfterArticle: string[];
   /** Longest conjunction or preposition kept lowercase. Null means any length. */
   minorWordMaxLength: number | null;
   lowercaseInfinitiveTo: boolean;
@@ -48,7 +47,7 @@ export interface StyleRule {
   capitalizeLastWord: boolean;
   /**
    * Text after which the next word is capitalized. A space matches any run of
-   * whitespace. ":" and "." only count when they end a word group.
+   * whitespace. ":", ".", "?", and "!" only count when they end a word group.
    */
   subtitleDelimiters: string[];
   /** Abbreviations whose trailing period does not start a subtitle. */

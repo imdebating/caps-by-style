@@ -16,13 +16,16 @@ const CODE_LIKE: readonly RegExp[] = [
   /[\p{L}\p{N}._%+-]{1,64}@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/uy,
   /@[\p{L}\p{N}-]+(?:\/[\p{L}\p{N}._-]+)?/uy,
   /--[\p{L}\p{N}][\p{L}\p{N}-]*/uy,
-  /(?:~|\.{1,2})?\/[\p{L}\p{N}._-]+(?:\/[\p{L}\p{N}._-]*)*/uy,
+  /(?:~|\.{1,2})?\/[\p{L}\p{N}._-]+(?:\/[\p{L}\p{N}._-]*)*(?:\?[\p{L}\p{N}_.-]+=[^\s<>)\]]*)?/uy,
   /\.[\p{L}][\p{L}\p{N}_-]*(?:\.[\p{L}\p{N}_-]+)*/uy,
   /(?:\p{L}\.){2,}/uy,
   /[\p{L}\p{N}][\p{L}\p{N}_-]{0,64}(?:\.[\p{L}\p{N}_-]{0,64}[\p{L}\p{N}])+(?:\(\))?/uy,
   /[\p{L}\p{N}]+(?:_+[\p{L}\p{N}]+)+(?:\(\))?/uy,
   /[\p{L}\p{N}]+\(\)/uy,
   /v\d+(?![\p{L}\p{N}])/uy,
+  // "v." in case names. Capital "V." may be an initial, and "VS" may be Visual Studio, so both stay as typed.
+  /v\.(?=\s)/uy,
+  /VS(?![\p{L}\p{N}\p{M}_])/uy,
 ];
 
 const WORD_CHAR = /[\p{L}\p{N}\p{M}_]/u;
@@ -57,6 +60,9 @@ function compileDelimiter(delimiter: string): RegExp {
   }
   if (delimiter === '.') {
     return /(?<!\.)\.(?=[*_"'”’)\]]*\s)/uy;
+  }
+  if (delimiter === '?' || delimiter === '!') {
+    return new RegExp(`(?<=\\S)[${delimiter}](?=[?!]*\\s)`, 'uy');
   }
   return new RegExp(escapeRegExp(delimiter).replace(/ /g, '\\s+'), 'uy');
 }

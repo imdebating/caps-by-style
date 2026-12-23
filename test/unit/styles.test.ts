@@ -30,8 +30,11 @@ describe('The Canadian Style (canadian:en)', () => {
     ['use of over-the-counter medications during pregnancy', 'Use of Over-the-Counter Medications During Pregnancy', COMPOUNDS],
     ['seizing that once-in-a-lifetime opportunity', 'Seizing That Once-in-a-Lifetime Opportunity', COMPOUNDS],
     ['forty-second street', 'Forty-Second Street', COMPOUNDS],
-    ['the built-in tools', 'The Built-in Tools', COMPOUNDS],
+    ['the built-in tools', 'The Built-In Tools', 'inference from ' + WORKS],
     ['this tool is built-in', 'This Tool Is Built-In', HEADINGS],
+    ['a guide to over-the-counter tools', 'A Guide to Over-the-Counter Tools', COMPOUNDS],
+    ['the city near the lake', 'The City Near the Lake', HEADINGS],
+    ['android versus ios', 'Android Versus iOS', HEADINGS],
     ['a what-if analysis', 'A What-If Analysis', COMPOUNDS],
     ['what if we go out of town', 'What if We Go Out of Town', HEADINGS],
     ['a view out the window', 'A View out the Window', HEADINGS],
@@ -54,7 +57,14 @@ describe('MLA (mla:en)', () => {
     ['the self-report study: a meta-analysis', 'The Self-Report Study: A Meta-Analysis', SECONDARY],
     ['how to set up a home business', 'How to Set Up a Home Business', SECONDARY],
     ['how to take over the world', 'How to Take Over the World', SECONDARY],
-    ['the built-in tools', 'The Built-In Tools', 'approved design'],
+    ['the built-in tools', 'The Built-In Tools', 'inference from ' + SECONDARY],
+    ['the over-the-counter tools', 'The Over-the-Counter Tools', SECONDARY],
+    ['the city near the lake', 'The City near the Lake', MLA],
+    ['life past the edge', 'Life past the Edge', MLA],
+    ['android versus ios', 'Android versus iOS', MLA],
+    ['lessons of the past year', 'Lessons of the Past Year', 'not a preposition'],
+    ['planning for a near miss', 'Planning for a Near Miss', 'not a preposition'],
+    ['how to shut down the server', 'How to Shut Down the Server', SECONDARY],
     ['what if it rains', 'What If It Rains', SECONDARY],
   ])('%s -> %s [%s]', (input, expected) => {
     expect(convert(input, 'mla')).toBe(expected);
@@ -73,6 +83,21 @@ describe.each(['canadian', 'mla'])('shared requirements under %s', (style) => {
     ['set it up now', 'Set It Up Now'],
     ['how to turn them off at night', 'How to Turn Them Off at Night'],
     ['log it in the database', 'Log It in the Database'],
+    ['set-up guide', 'Set-Up Guide'],
+    ['what is new? a guide to it', 'What Is New? A Guide to It'],
+    ['stop! in the name of love', 'Stop! In the Name of Love'],
+    ['really?! the end of it', 'Really?! The End of It'],
+    ['“who is afraid?” and other stories', '“Who Is Afraid?” and Other Stories'],
+    ['using a != b and /search?q=the in urls', 'Using a != B and /search?q=the in URLs'],
+    ['docker vs podman', 'Docker vs Podman'],
+    ['Docker Vs. the Rest', 'Docker vs. the Rest'],
+    ['building a VS extension', 'Building a VS Extension'],
+    ['roe v. wade explained', 'Roe v. Wade Explained'],
+    ['crown v. the state', 'Crown v. the State'],
+    ['the novels of V. S. Naipaul', 'The Novels of V. S. Naipaul'],
+    ['boot up the server', 'Boot Up the Server'],
+    ['how to fail over the cluster', 'How to Fail Over the Cluster'],
+    ['lock it in the safe', 'Lock It in the Safe'],
     ['walk up the hill', 'Walk up the Hill'],
     ['using KUBECTL with javascript api', style === 'mla' ? 'Using kubectl with JavaScript API' : 'Using kubectl With JavaScript API'],
     ['kubectl for the win', 'kubectl for the Win'],
@@ -112,6 +137,10 @@ describe('ignore list', () => {
     expect(toTitleCase('the frobNicate and widgetd guide', { rule, ignoreTerms: ['widgetd'] }).text).toBe(
       'The frobNicate and widgetd Guide',
     );
+  });
+
+  it('keeps a name that ends in an exclamation mark from starting a segment', () => {
+    expect(toTitleCase('the yahoo! in us', { rule, ignoreTerms: ['Yahoo!'] }).text).toBe('The Yahoo! in Us');
   });
 
   it('lets a later list override built-in casing', () => {

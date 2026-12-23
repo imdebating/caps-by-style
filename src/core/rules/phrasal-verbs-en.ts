@@ -9,13 +9,24 @@ export const englishPhrasalVerbs: Record<string, string[]> = {
     'looked', 'looking', 'speed', 'speeds', 'speeding', 'scale', 'scales', 'scaled', 'scaling', 'wrap',
     'wraps', 'wrapped', 'wrapping', 'follow', 'follows', 'followed', 'following', 'spin', 'spins', 'spinning',
     'pick', 'picks', 'picked', 'picking', 'break', 'breaks', 'breaking', 'catch', 'catches', 'catching',
+    'boot', 'boots', 'booted', 'booting', 'bring', 'brings', 'brought', 'bringing', 'build', 'builds', 'built',
+    'building', 'end', 'ends', 'ended', 'ending', 'free', 'frees', 'freed', 'freeing', 'hook', 'hooks', 'hooked',
+    'hooking', 'keep', 'keeps', 'kept', 'keeping', 'line', 'lines', 'lined', 'lining', 'mix', 'mixes', 'mixed',
+    'mixing', 'open', 'opens', 'opened', 'opening', 'power', 'powers', 'powered', 'powering', 'ramp', 'ramps',
+    'ramped', 'ramping', 'show', 'shows', 'showed', 'showing', 'split', 'splits', 'splitting', 'sum', 'sums',
+    'summed', 'summing', 'tidy', 'tidies', 'tidied', 'tidying', 'warm', 'warms', 'warmed', 'warming',
   ],
   in: [
     'log', 'logged', 'logging', 'sign', 'signs', 'signed', 'signing', 'opt', 'opts', 'opted', 'opting', 'phase',
     'phases', 'phased', 'phasing', 'plug', 'plugs', 'plugged', 'plugging', 'zoom', 'zooms', 'zoomed', 'zooming',
+    'fill', 'fills', 'filled', 'filling', 'lock', 'locks', 'locked', 'locking',
   ],
   on: ['get', 'gets', 'getting', 'turn', 'turns', 'turned', 'turning', 'carry', 'carries', 'carrying', 'log', 'logged'],
-  off: ['turn', 'turns', 'turned', 'turning', 'switch', 'switches', 'switched', 'switching', 'log', 'logged', 'sign', 'signs', 'signed', 'signing'],
+  off: [
+    'turn', 'turns', 'turned', 'turning', 'switch', 'switches', 'switched', 'switching', 'log', 'logged', 'sign',
+    'signs', 'signed', 'signing', 'cut', 'cuts', 'cutting', 'kick', 'kicks', 'kicked', 'kicking', 'shut', 'shuts',
+    'shutting',
+  ],
   by: ['get', 'gets', 'getting'],
   out: [
     'find', 'finds', 'finding', 'found', 'figure', 'figures', 'figured', 'figuring', 'work', 'works', 'worked',
@@ -26,8 +37,10 @@ export const englishPhrasalVerbs: Record<string, string[]> = {
     'tried', 'trying', 'sort', 'sorts', 'sorted', 'sorting', 'run', 'runs', 'ran', 'running', 'time', 'times',
     'timed', 'timing', 'break', 'breaks', 'broke', 'breaking', 'scale', 'scales', 'scaled', 'scaling', 'turn',
     'turns', 'turned', 'turning', 'go', 'goes', 'went', 'going',
+    'lay', 'lays', 'laid', 'laying', 'leave', 'leaves', 'left', 'leaving', 'map', 'maps', 'mapped', 'mapping',
+    'rule', 'rules', 'ruled', 'ruling', 'swap', 'swaps', 'swapped', 'swapping',
   ],
-  over: ['take', 'takes', 'taking', 'took', 'hand', 'hands', 'handed', 'handing'],
+  over: ['take', 'takes', 'taking', 'took', 'hand', 'hands', 'handed', 'handing', 'fail', 'fails', 'failed', 'failing', 'start', 'starts', 'started', 'starting'],
   through: ['follow', 'follows', 'followed', 'following'],
 };
 
@@ -39,7 +52,7 @@ export const englishParticleObjects: string[] = ['it', 'them', 'him', 'her', 'me
  * usually a preposition: "Log It in the Database", "Get It by Friday".
  */
 export const englishInseparableParticles: Record<string, string[]> = {
-  in: ['log', 'logged', 'logging', 'sign', 'signs', 'signed', 'signing', 'opt', 'opts', 'opted', 'opting'],
+  in: ['log', 'logged', 'logging', 'sign', 'signs', 'signed', 'signing', 'opt', 'opts', 'opted', 'opting', 'fill', 'fills', 'filled', 'filling', 'lock', 'locks', 'locked', 'locking'],
   on: ['get', 'gets', 'getting', 'log', 'logged'],
   by: ['get', 'gets', 'getting'],
 };
