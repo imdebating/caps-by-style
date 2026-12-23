@@ -22,12 +22,34 @@ function minorWords(rule: StyleRule): Set<string> {
   const max = rule.minorWordMaxLength ?? Infinity;
   const words = new Set([
     ...rule.articles,
-    ...[...rule.conjunctions, ...rule.prepositions].filter((word) => word.length <= max),
+    ...[...rule.conjunctions, ...rule.subordinatingConjunctions, ...rule.prepositions].filter((word) => word.length <= max),
   ]);
   if (rule.lowercaseInfinitiveTo) {
     words.add('to');
   }
   return words;
+}
+
+const lists = (table: Record<string, string[]>, particle: string, verb: string): boolean =>
+  Object.hasOwn(table, particle) && table[particle].includes(verb);
+
+/** True for the particle in "Set Up" and "Set It Up". */
+function isPhrasalParticle(tokens: readonly Token[], index: number, particle: string, rule: StyleRule): boolean {
+  const wordBefore = (position: number): string | undefined =>
+    tokens[position - 1]?.kind === 'space' && tokens[position - 2]?.kind === 'word'
+      ? tokens[position - 2].text.toLowerCase()
+      : undefined;
+  const previous = wordBefore(index);
+  if (previous === undefined) {
+    return false;
+  }
+  if (lists(rule.phrasalVerbs, particle, previous)) {
+    return true;
+  }
+  const verb = rule.particleObjects.includes(previous) ? wordBefore(index - 2) : undefined;
+  return (
+    verb !== undefined && lists(rule.phrasalVerbs, particle, verb) && !lists(rule.inseparableParticles, particle, verb)
+  );
 }
 
 /** Applies `change` to text while leaving HTML entities untouched. */
@@ -88,13 +110,15 @@ function transformTitle(
       const lower = mapText(token.text, (part) => part.toLocaleLowerCase(rule.language));
       const joinedBefore = tokens[index - 1]?.kind === 'hyphen';
       const joinedAfter = tokens[index + 1]?.kind === 'hyphen';
-      const isCompoundEdge = rule.hyphenRule === 'both' && joinedBefore !== joinedAfter;
-      const verb = tokens[index - 1]?.kind === 'space' ? tokens[index - 2] : undefined;
-      const isParticle =
-        verb?.kind === 'word' &&
-        Object.hasOwn(rule.phrasalVerbs, lower) &&
-        rule.phrasalVerbs[lower].includes(verb.text.toLowerCase());
-      const forced = isFirst || (rule.capitalizeLastWord && index === lastWord) || isCompoundEdge || isParticle;
+      const isMajorPart =
+        (joinedAfter && !joinedBefore) ||
+        (joinedBefore && !joinedAfter && rule.hyphenRule === 'both') ||
+        ((joinedBefore || joinedAfter) && rule.subordinatingConjunctions.includes(lower));
+      const forced =
+        isFirst ||
+        (rule.capitalizeLastWord && index === lastWord) ||
+        isMajorPart ||
+        isPhrasalParticle(tokens, index, lower, rule);
 
       if (/^\p{N}/u.test(token.text)) {
         replacement = token.text;

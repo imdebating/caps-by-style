@@ -30,6 +30,12 @@ describe('The Canadian Style (canadian:en)', () => {
     ['use of over-the-counter medications during pregnancy', 'Use of Over-the-Counter Medications During Pregnancy', COMPOUNDS],
     ['seizing that once-in-a-lifetime opportunity', 'Seizing That Once-in-a-Lifetime Opportunity', COMPOUNDS],
     ['forty-second street', 'Forty-Second Street', COMPOUNDS],
+    ['the built-in tools', 'The Built-in Tools', COMPOUNDS],
+    ['this tool is built-in', 'This Tool Is Built-In', HEADINGS],
+    ['a what-if analysis', 'A What-If Analysis', COMPOUNDS],
+    ['what if we go out of town', 'What if We Go Out of Town', HEADINGS],
+    ['a view out the window', 'A View out the Window', HEADINGS],
+    ['how to find out more', 'How to Find Out More', HEADINGS],
     ['a room with a view', 'A Room With a View', HEADINGS],
     ['notes from the underground', 'Notes From the Underground', HEADINGS],
   ])('%s -> %s [%s]', (input, expected) => {
@@ -46,7 +52,10 @@ describe('MLA (mla:en)', () => {
     ['slow and steady yet sure', 'Slow and Steady yet Sure', SECONDARY],
     ['how to win friends', 'How to Win Friends', SECONDARY],
     ['the self-report study: a meta-analysis', 'The Self-Report Study: A Meta-Analysis', SECONDARY],
-    ['how to set up a home business', 'How to Set up a Home Business', 'REQ-07'],
+    ['how to set up a home business', 'How to Set Up a Home Business', SECONDARY],
+    ['how to take over the world', 'How to Take Over the World', SECONDARY],
+    ['the built-in tools', 'The Built-In Tools', 'approved design'],
+    ['what if it rains', 'What If It Rains', SECONDARY],
   ])('%s -> %s [%s]', (input, expected) => {
     expect(convert(input, 'mla')).toBe(expected);
   });
@@ -59,7 +68,12 @@ describe.each(['canadian', 'mla'])('shared requirements under %s', (style) => {
     ['looking back - how the battle was won', 'Looking Back - How the Battle Was Won'],
     ['looking back – to the start', 'Looking Back – To the Start'],
     ['to be or not to be', 'To Be or Not to Be'],
-    ['self-report and built-in tools', 'Self-Report and Built-In Tools'],
+    ['self-report and self-test tools', 'Self-Report and Self-Test Tools'],
+    ['set it up', 'Set It Up'],
+    ['set it up now', 'Set It Up Now'],
+    ['how to turn them off at night', 'How to Turn Them Off at Night'],
+    ['log it in the database', 'Log It in the Database'],
+    ['walk up the hill', 'Walk up the Hill'],
     ['using KUBECTL with javascript api', style === 'mla' ? 'Using kubectl with JavaScript API' : 'Using kubectl With JavaScript API'],
     ['kubectl for the win', 'kubectl for the Win'],
     ['a vs code guide to ci/cd and node.js', 'A VS Code Guide to CI/CD and Node.js'],

@@ -1,4 +1,5 @@
 import type { StyleRule } from '../types';
+import { englishInseparableParticles, englishParticleObjects, englishPhrasalVerbs } from './phrasal-verbs-en';
 
 /**
  * The MLA Handbook is paywalled. Preposition handling is verified against the MLA
@@ -28,18 +29,20 @@ export const mlaEn: StyleRule = {
       edition: 'MLA Handbook, 9th ed., as reported by a secondary source',
       url: 'https://titlecaseconverter.com/rules/',
       kind: 'secondary',
-      supports: 'Articles, coordinating conjunctions, infinitive "to", and hyphenated compounds.',
+      supports: 'Articles, coordinating conjunctions, adverbs, pronouns, infinitive "to", and hyphenated compounds.',
     },
   ],
   deviations: [
-    'Rules for articles, conjunctions, infinitive "to", and compounds come from a secondary source and are unverified against the MLA Handbook.',
-    'Words are matched without grammatical analysis, so a listed preposition used as an adverb, conjunction, or phrasal-verb particle ("Set up", "Before You Go") is lowercase.',
+    'Rules for articles, conjunctions, infinitive "to", phrasal verbs, and compounds come from a secondary source and are unverified against the MLA Handbook.',
+    'Words are matched without grammatical analysis, so a listed preposition used as an adverb or conjunction is lowercase.',
+    'Phrasal verbs are matched from a fixed list, either adjacent ("Set Up") or separated by a pronoun ("Set It Up"). Other pairs keep a lowercase particle.',
     'Multi-word prepositions are covered only where each word is listed. "According to" is covered; "other than" is not.',
     'The last element of a hyphenated compound is always capitalized ("Built-In"), although secondary sources lowercase prepositions there.',
     'Prefix exceptions such as "Co-operation" are not applied; both elements are capitalized.',
   ],
   articles: ['a', 'an', 'the'],
   conjunctions: ['and', 'but', 'for', 'nor', 'or', 'so', 'yet'],
+  subordinatingConjunctions: [],
   prepositions: [
     'aboard', 'about', 'above', 'according', 'across', 'after', 'against', 'along', 'alongside', 'amid', 'among',
     'around', 'as', 'at', 'before', 'behind', 'below', 'beneath', 'beside', 'besides', 'between', 'beyond', 'by',
@@ -54,5 +57,7 @@ export const mlaEn: StyleRule = {
   subtitleDelimiters: [':', '—', ' - ', ' – '],
   abbreviations: [],
   hyphenRule: 'both',
-  phrasalVerbs: {},
+  phrasalVerbs: englishPhrasalVerbs,
+  particleObjects: englishParticleObjects,
+  inseparableParticles: englishInseparableParticles,
 };
