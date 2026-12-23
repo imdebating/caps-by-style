@@ -1,0 +1,137 @@
+{
+  "name": "caps-by-style",
+  "displayName": "Caps by Style",
+  "description": "Convert and lint headings with title case rules from The Canadian Style and MLA.",
+  "version": "0.1.0",
+  "publisher": "imdebating",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imdebating/caps-by-style.git"
+  },
+  "bugs": {
+    "url": "https://github.com/imdebating/caps-by-style/issues"
+  },
+  "homepage": "https://github.com/imdebating/caps-by-style#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters",
+    "Linters"
+  ],
+  "keywords": [
+    "title case",
+    "capitalization",
+    "style guide",
+    "MLA",
+    "Canadian Style"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:html"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "capsByStyle.transformSelection",
+        "title": "Transform Selection to Title Case",
+        "category": "Caps by Style",
+        "enablement": "editorIsOpen"
+      },
+      {
+        "command": "capsByStyle.previewSelection",
+        "title": "Preview Title Case for Selection",
+        "category": "Caps by Style",
+        "enablement": "editorIsOpen"
+      }
+    ],
+    "configuration": {
+      "title": "Caps by Style",
+      "properties": {
+        "capsByStyle.style": {
+          "type": "string",
+          "enum": [
+            "canadian",
+            "mla"
+          ],
+          "enumDescriptions": [
+            "The Canadian Style (Government of Canada)",
+            "MLA Handbook, 9th edition"
+          ],
+          "default": "canadian",
+          "scope": "resource",
+          "description": "Active title-case style guide."
+        },
+        "capsByStyle.language": {
+          "type": "string",
+          "enum": [
+            "en"
+          ],
+          "default": "en",
+          "scope": "resource",
+          "description": "Language rule set for the active style guide."
+        },
+        "capsByStyle.linting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Enable title-case diagnostics for Markdown and HTML headings. Documents over 50,000 characters are skipped."
+        },
+        "capsByStyle.linting.severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "information",
+            "hint"
+          ],
+          "default": "information",
+          "scope": "resource",
+          "description": "Diagnostic severity for non-compliant headings."
+        },
+        "capsByStyle.useBuiltInIgnoreList": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Keep the standard casing of built-in English and coding terms, such as JavaScript, kubectl, and API."
+        },
+        "capsByStyle.ignoreWords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "description": "Additional words whose exact casing is kept. User and Workspace lists are combined."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "build": "npm run check-types && node esbuild.mjs",
+    "vscode:prepublish": "npm run check-types && node esbuild.mjs --production",
+    "test:unit": "vitest run",
+    "pretest:integration": "npm run build && node esbuild.mjs --tests",
+    "test:integration": "vscode-test",
+    "test": "npm run test:unit && npm run test:integration",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.19.5",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "mocha": "^11.8.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "mocha": "$mocha"
+  }
+}
